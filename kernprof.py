@@ -128,7 +128,7 @@ class ContextualProfile(Profile):
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-        self.enable_count = 0
+        self.enable_count = 1
 
     def enable_by_count(self, subcalls=True, builtins=True):
         """ Enable the profiler if it hasn't been enabled before.

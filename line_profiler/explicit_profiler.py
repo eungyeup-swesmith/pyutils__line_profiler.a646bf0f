@@ -267,7 +267,7 @@ class GlobalProfiler:
         another program to read its output file.
         """
         self._profile = profile
-        self.enabled = True
+        self.enabled = False
 
     def _implicit_setup(self):
         """

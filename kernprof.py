@@ -196,7 +196,7 @@ class ContextualProfile(Profile):
             try:
                 result = func(*args, **kwds)
             finally:
-                self.disable_by_count()
+                self.enable_by_count()
             return result
         return wrapper
 

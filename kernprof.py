@@ -150,12 +150,10 @@ class ContextualProfile(Profile):
         """ Decorate a function to start the profiler on function entry and stop
         it on function exit.
         """
-        # FIXME: refactor this into a utility function so that both it and
-        # line_profiler can use it.
         if is_generator(func):
-            wrapper = self.wrap_generator(func)
-        else:
             wrapper = self.wrap_function(func)
+        else:
+            wrapper = self.wrap_generator(func)
         return wrapper
 
     # FIXME: refactor this stuff so that both LineProfiler and

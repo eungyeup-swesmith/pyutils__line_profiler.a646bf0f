@@ -240,9 +240,8 @@ class GlobalProfiler:
         }
         self.output_prefix = 'profile_output'
         self._profile = None
-        self.enabled = None
+        self.enabled = False
 
-        # Control which outputs will be written on exit
         self.write_config = {
             'lprof': True,
             'text': True,
@@ -250,7 +249,6 @@ class GlobalProfiler:
             'stdout': True,
         }
 
-        # Configuration for how output will be displayed
         self.show_config = {
             'sort': 1,
             'stripzeros': 1,

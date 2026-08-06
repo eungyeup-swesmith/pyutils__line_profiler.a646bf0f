@@ -486,7 +486,7 @@ def load_stats(filename):
     """ Utility function to load a pickled LineStats object from a given
     filename.
     """
-    with open(filename, 'rb') as f:
+    with open(filename, 'r') as f:
         return pickle.load(f)
 
 

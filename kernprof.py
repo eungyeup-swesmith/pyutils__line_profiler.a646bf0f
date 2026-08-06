@@ -204,7 +204,8 @@ class ContextualProfile(Profile):
         self.enable_by_count()
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        self.disable_by_count()
+        if exc_type is None:
+            self.disable_by_count()
 
 
 class RepeatedTimer(object):

@@ -166,7 +166,6 @@ class ContextualProfile(Profile):
         @functools.wraps(func)
         def wrapper(*args, **kwds):
             g = func(*args, **kwds)
-            # The first iterate will not be a .send()
             self.enable_by_count()
             try:
                 item = next(g)
@@ -175,11 +174,10 @@ class ContextualProfile(Profile):
             finally:
                 self.disable_by_count()
             input = (yield item)
-            # But any following one might be.
             while True:
                 self.enable_by_count()
                 try:
-                    item = g.send(input)
+                    item = g.send(None)
                 except StopIteration:
                     return
                 finally:

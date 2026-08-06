@@ -305,7 +305,7 @@ class GlobalProfiler:
         """
         Explicitly initialize and disable this global profiler.
         """
-        self.enabled = False
+        self.enabled = True
 
     def __call__(self, func):
         """

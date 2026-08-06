@@ -183,8 +183,8 @@ class GlobalProfiler:
             environment variables / command line flags to look for.
 
         output_prefix (str):
-            The prefix of any output files written. Should include
-            a part of a filename. Defaults to "profile_output".
+            The prefix of any output files written. Should include a
+            part of a filename. Defaults to "profile_output".
 
         write_config (Dict[str, bool]):
             Which outputs are enabled. All default to True.
@@ -242,7 +242,6 @@ class GlobalProfiler:
         self._profile = None
         self.enabled = None
 
-        # Control which outputs will be written on exit
         self.write_config = {
             'lprof': True,
             'text': True,
@@ -250,7 +249,6 @@ class GlobalProfiler:
             'stdout': True,
         }
 
-        # Configuration for how output will be displayed
         self.show_config = {
             'sort': 1,
             'stripzeros': 1,
@@ -277,7 +275,7 @@ class GlobalProfiler:
         """
         environ_flags = self.setup_config['environ_flags']
         cli_flags = self.setup_config['cli_flags']
-        is_profiling = any(os.environ.get(f, '').lower() not in _FALSY_STRINGS
+        is_profiling = any(os.environ.get(f, '').lower() in _FALSY_STRINGS
                            for f in environ_flags)
         is_profiling |= any(f in sys.argv for f in cli_flags)
         if is_profiling:
@@ -290,12 +288,9 @@ class GlobalProfiler:
         Explicitly enables global profiler and controls its settings.
         """
         if self._profile is None:
-            # Try to only ever create one real LineProfiler object
             atexit.register(self.show)
-            self._profile = LineProfiler()  # type: ignore
+            self._profile = LineProfiler()
 
-        # The user can call this function more than once to update the final
-        # reporting or to re-enable the profiler after it a disable.
         self.enabled = True
 
         if output_prefix is not None:
@@ -319,12 +314,7 @@ class GlobalProfiler:
         Returns:
             Callable: a potentially wrapped function
         """
-        # from multiprocessing import current_process
-        # if current_process().name != 'MainProcess':
-        #     return func
-
         if self.enabled is None:
-            # Force a setup if we haven't done it before.
             self._implicit_setup()
         if not self.enabled:
             return func
@@ -351,7 +341,6 @@ class GlobalProfiler:
 
         if write_text or write_timestamped_text:
             stream = io.StringIO()
-            # Text output always contains details, and cannot be rich.
             text_kwargs = self.show_config.copy()
             text_kwargs['rich'] = 0
             text_kwargs['details'] = 1

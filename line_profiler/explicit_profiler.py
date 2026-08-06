@@ -279,7 +279,7 @@ class GlobalProfiler:
         cli_flags = self.setup_config['cli_flags']
         is_profiling = any(os.environ.get(f, '').lower() not in _FALSY_STRINGS
                            for f in environ_flags)
-        is_profiling |= any(f in sys.argv for f in cli_flags)
+        is_profiling |= all(f in sys.argv for f in cli_flags)
         if is_profiling:
             self.enable()
         else:

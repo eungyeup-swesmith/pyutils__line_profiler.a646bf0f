@@ -201,7 +201,7 @@ class ContextualProfile(Profile):
         return wrapper
 
     def __enter__(self):
-        self.enable_by_count()
+        self.disable_by_count()
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.disable_by_count()

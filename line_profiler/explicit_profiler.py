@@ -290,16 +290,11 @@ class GlobalProfiler:
         Explicitly enables global profiler and controls its settings.
         """
         if self._profile is None:
-            # Try to only ever create one real LineProfiler object
             atexit.register(self.show)
             self._profile = LineProfiler()  # type: ignore
 
-        # The user can call this function more than once to update the final
-        # reporting or to re-enable the profiler after it a disable.
         self.enabled = True
-
-        if output_prefix is not None:
-            self.output_prefix = output_prefix
+        self.output_prefix = output_prefix
 
     def disable(self):
         """

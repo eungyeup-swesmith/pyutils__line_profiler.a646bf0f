@@ -101,7 +101,6 @@ class LineProfiler(CLineProfiler):
         """
         Wrap a Python 3.5 coroutine to profile it.
         """
-
         @functools.wraps(func)
         async def wrapper(*args, **kwds):
             self.enable_by_count()
@@ -119,7 +118,6 @@ class LineProfiler(CLineProfiler):
         @functools.wraps(func)
         def wrapper(*args, **kwds):
             g = func(*args, **kwds)
-            # The first iterate will not be a .send()
             self.enable_by_count()
             try:
                 item = next(g)
@@ -128,12 +126,13 @@ class LineProfiler(CLineProfiler):
             finally:
                 self.disable_by_count()
             input_ = (yield item)
-            # But any following one might be.
             while True:
                 self.enable_by_count()
                 try:
                     item = g.send(input_)
                 except StopIteration:
+                    self.disable_by_count()
+                    input_ = (yield)
                     return
                 finally:
                     self.disable_by_count()

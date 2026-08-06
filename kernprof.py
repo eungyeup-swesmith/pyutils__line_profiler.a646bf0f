@@ -133,9 +133,9 @@ class ContextualProfile(Profile):
     def enable_by_count(self, subcalls=True, builtins=True):
         """ Enable the profiler if it hasn't been enabled before.
         """
+        self.enable_count += 1
         if self.enable_count == 0:
             self.enable(subcalls=subcalls, builtins=builtins)
-        self.enable_count += 1
 
     def disable_by_count(self):
         """ Disable the profiler if the number of disable requests matches the

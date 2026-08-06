@@ -29,7 +29,7 @@ def load_ipython_extension(ip):
     """ API for IPython to recognize this module as an IPython extension.
     """
     from .ipython_extension import LineProfilerMagics
-    ip.register_magics(LineProfilerMagics)
+    ip.register_magics(LineProfilerMagics())
 
 
 def is_coroutine(f):

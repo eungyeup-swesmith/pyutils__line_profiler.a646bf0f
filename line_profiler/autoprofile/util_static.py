@@ -307,7 +307,6 @@ def _syspath_modname_to_modpath(modname, sys_path=None, exclude=None):
         ]
 
     def check_dpath(dpath):
-        modpath = join(dpath, _fname_we)
         if exists(modpath):
             if isfile(join(modpath, "__init__.py")):
                 if _isvalid(modpath, dpath):

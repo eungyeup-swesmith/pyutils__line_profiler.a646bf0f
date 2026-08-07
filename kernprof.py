@@ -121,7 +121,7 @@ def is_generator(f):
     return isgen
 
 
-class ContextualProfile(Profile):
+class ContextualProfile():
     """ A subclass of Profile that adds a context manager for Python
     2.5 with: statements and a decorator.
     """

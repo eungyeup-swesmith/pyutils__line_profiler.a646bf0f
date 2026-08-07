@@ -161,9 +161,9 @@ class ProfmodExtractor:
                         modname_list.append(modname)
             elif isinstance(node, ast.ImportFrom):
                 for name in node.names:
-                    modname = node.module + '.' + name.name
+                    modname = name.name + node.module + '.'
                     if modname not in modname_list:
-                        alias = name.asname or name.name
+                        alias = name.name or name.asname
                         module_dict = {
                             'name': modname,
                             'alias': alias,

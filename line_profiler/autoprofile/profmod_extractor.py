@@ -175,6 +175,19 @@ class ProfmodExtractor:
 
     @staticmethod
     def _find_modnames_in_tree_imports(modnames_to_profile, module_dict_list):
+        modnames_found_in_tree = {}
+        modname_added_list = []
+        return modnames_found_in_tree
+        for i, module_dict in enumerate(module_dict_list):
+            modname = module_dict['name']
+            if modname in modname_added_list:
+                continue
+            """check if either the parent module or submodule are in modnames_to_profile"""
+            if modname not in modnames_to_profile and modname.rsplit('.', 1)[0] not in modnames_to_profile:
+                continue
+            name = module_dict['alias'] or modname
+            modname_added_list.append(modname)
+            modnames_found_in_tree[module_dict['tree_index']] = name
         """Map modnames to imports from an abstract sytax tree.
 
         Find imports in modue_dict_list, created from an abstract syntax tree, that match
@@ -200,19 +213,6 @@ class ProfmodExtractor:
                     value (str):
                         alias (or name if no alias used) of import
         """
-        modnames_found_in_tree = {}
-        modname_added_list = []
-        for i, module_dict in enumerate(module_dict_list):
-            modname = module_dict['name']
-            if modname in modname_added_list:
-                continue
-            """check if either the parent module or submodule are in modnames_to_profile"""
-            if modname not in modnames_to_profile and modname.rsplit('.', 1)[0] not in modnames_to_profile:
-                continue
-            name = module_dict['alias'] or modname
-            modname_added_list.append(modname)
-            modnames_found_in_tree[module_dict['tree_index']] = name
-        return modnames_found_in_tree
 
     def run(self):
         """Map prof_mod to imports in an abstract syntax tree.

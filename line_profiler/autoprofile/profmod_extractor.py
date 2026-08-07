@@ -32,23 +32,6 @@ class ProfmodExtractor:
         self._script_file = script_file
         self._prof_mod = prof_mod
 
-    @staticmethod
-    def _is_path(text):
-        """Check whether a string is a path.
-
-        Checks if a string contains a slash or ends with .py indicating it is a path.
-
-        Args:
-            text (str):
-                string to check whether it is a path or not
-
-        Returns:
-            ret (bool):
-                bool indicating whether the string is a path or not
-        """
-        ret = ('/' in text.replace('\\', '/')) or text.endswith('.py')
-        return ret
-
     @classmethod
     def _get_modnames_to_profile_from_prof_mod(cls, script_file, prof_mod):
         """Grab the valid paths and all dotted paths in prof_mod and their subpackages

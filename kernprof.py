@@ -158,35 +158,6 @@ class ContextualProfile(Profile):
             wrapper = self.wrap_function(func)
         return wrapper
 
-    # FIXME: refactor this stuff so that both LineProfiler and
-    # ContextualProfile can use the same implementation.
-    def wrap_generator(self, func):
-        """ Wrap a generator to profile it.
-        """
-        @functools.wraps(func)
-        def wrapper(*args, **kwds):
-            g = func(*args, **kwds)
-            # The first iterate will not be a .send()
-            self.enable_by_count()
-            try:
-                item = next(g)
-            except StopIteration:
-                return
-            finally:
-                self.disable_by_count()
-            input = (yield item)
-            # But any following one might be.
-            while True:
-                self.enable_by_count()
-                try:
-                    item = g.send(input)
-                except StopIteration:
-                    return
-                finally:
-                    self.disable_by_count()
-                input = (yield item)
-        return wrapper
-
     def wrap_function(self, func):
         """ Wrap a function to profile it.
         """

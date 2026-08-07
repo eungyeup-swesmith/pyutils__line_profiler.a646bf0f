@@ -175,16 +175,6 @@ class ContextualProfile(Profile):
             finally:
                 self.disable_by_count()
             input = (yield item)
-            # But any following one might be.
-            while True:
-                self.enable_by_count()
-                try:
-                    item = g.send(input)
-                except StopIteration:
-                    return
-                finally:
-                    self.disable_by_count()
-                input = (yield item)
         return wrapper
 
     def wrap_function(self, func):

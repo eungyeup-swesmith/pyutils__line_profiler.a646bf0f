@@ -88,36 +88,6 @@ class AstProfileTransformer(ast.NodeTransformer):
             node.decorator_list.append(ast.Name(id=self._profiler_name, ctx=ast.Load()))
         return self.generic_visit(node)
 
-    def _visit_import(self, node):
-        """Add a node that profiles an import
-
-        If profile_imports is True and the import is not in profiled_imports,
-        a node which calls the profiler method, which adds the object to the profiler,
-        is added immediately after the import.
-
-        Args:
-            node (Union[_ast.Import,_ast.ImportFrom]):
-                import in the AST
-
-        Returns:
-            (Union[Union[_ast.Import,_ast.ImportFrom],List[Union[_ast.Import,_ast.ImportFrom,_ast.Expr]]]): node
-                if profile_imports is False:
-                    returns the import node
-                if profile_imports is True:
-                    returns list containing the import node and the profiling node
-        """
-        if not self._profile_imports:
-            return self.generic_visit(node)
-        visited = [self.generic_visit(node)]
-        for names in node.names:
-            node_name = names.name if names.asname is None else names.asname
-            if node_name in self._profiled_imports:
-                continue
-            self._profiled_imports.append(node_name)
-            expr = ast_create_profile_node(node_name)
-            visited.append(expr)
-        return visited
-
     def visit_Import(self, node):
         """Add a node that profiles an object imported using the "import foo" sytanx
 

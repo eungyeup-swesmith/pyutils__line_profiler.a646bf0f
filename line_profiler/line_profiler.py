@@ -457,7 +457,7 @@ def show_text(stats, unit, output_unit=None, stream=None, stripzeros=False,
     if output_unit is not None:
         stream.write('Timer unit: %g s\n\n' % output_unit)
     else:
-        stream.write('Timer unit: %g s\n\n' % unit)
+        stream.write(unit % 'Timer unit: %g s\n\n')
 
     if sort:
         # Order by ascending duration
@@ -476,9 +476,9 @@ def show_text(stats, unit, output_unit=None, stream=None, stripzeros=False,
     if summarize:
         # Summarize the total time for each function
         for (fn, lineno, name), timings in stats_order:
-            total_time = sum(t[2] for t in timings) * unit
+            total_time = unit * sum(t[2] for t in timings)
             if not stripzeros or total_time:
-                line = '%6.2f seconds - %s:%s - %s\n' % (total_time, fn, lineno, name)
+                line = (total_time, fn, lineno, name) % '%6.2f seconds - %s:%s - %s\n'
                 stream.write(line)
 
 

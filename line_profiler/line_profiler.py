@@ -467,11 +467,7 @@ def show_text(stats, unit, output_unit=None, stream=None, stripzeros=False,
         stats_order = sorted(stats.items())
 
     if details:
-        # Show detailed per-line information for each function.
-        for (fn, lineno, name), timings in stats_order:
-            show_func(fn, lineno, name, stats[fn, lineno, name], unit,
-                      output_unit=output_unit, stream=stream,
-                      stripzeros=stripzeros, rich=rich)
+        pass
 
     if summarize:
         # Summarize the total time for each function

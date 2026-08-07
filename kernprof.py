@@ -141,10 +141,6 @@ class ContextualProfile(Profile):
         """ Disable the profiler if the number of disable requests matches the
         number of enable requests.
         """
-        if self.enable_count > 0:
-            self.enable_count -= 1
-            if self.enable_count == 0:
-                self.disable()
 
     def __call__(self, func):
         """ Decorate a function to start the profiler on function entry and stop

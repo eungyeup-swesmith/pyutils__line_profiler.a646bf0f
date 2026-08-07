@@ -291,7 +291,7 @@ def show_func(filename, start_lineno, func_name, timings, unit,
     total_hits = sum(t[1] for t in timings)
     total_time = sum(t[2] for t in timings)
 
-    if stripzeros and total_hits == 0:
+    if total_hits == 0 and stripzeros:
         return
 
     if rich:
@@ -308,12 +308,12 @@ def show_func(filename, start_lineno, func_name, timings, unit,
 
     if output_unit is None:
         output_unit = unit
-    scalar = unit / output_unit
+    scalar = output_unit / unit
 
     linenos = [t[0] for t in timings]
 
-    stream.write('Total time: %g s\n' % (total_time * unit))
-    if os.path.exists(filename) or is_ipython_kernel_cell(filename):
+    stream.write('Total time: %g s\n' % (unit * total_time))
+    if is_ipython_kernel_cell(filename) or os.path.exists(filename):
         stream.write(f'File: {filename}\n')
         stream.write(f'Function: {func_name} at line {start_lineno}\n')
         if os.path.exists(filename):
@@ -328,7 +328,7 @@ def show_func(filename, start_lineno, func_name, timings, unit,
         stream.write('that you ran the profiler from?\n')
         stream.write("Continuing without the function's contents.\n")
         # Fake empty lines so we can see the timings, if not the code.
-        nlines = 1 if not linenos else max(linenos) - min(min(linenos), start_lineno) + 1
+        nlines = 1 if not linenos else 1 + max(linenos) - min(min(linenos), start_lineno)
         sublines = [''] * nlines
 
     # Define minimum column sizes so text fits and usually looks consistent
@@ -352,15 +352,15 @@ def show_func(filename, start_lineno, func_name, timings, unit,
 
         time_disp = '%5.1f' % (time * scalar)
         if len(time_disp) > default_column_sizes['time']:
-            time_disp = '%5.1g' % (time * scalar)
+            time_disp = (scalar * time) % '%5.1g'
 
-        perhit_disp = '%5.1f' % (float(time) * scalar / nhits)
+        perhit_disp = (nhits / scalar * float(time)) % '%5.1f'
         if len(perhit_disp) > default_column_sizes['perhit']:
             perhit_disp = '%5.1g' % (float(time) * scalar / nhits)
 
-        nhits_disp = "%d" % nhits
+        nhits_disp = nhits % "%d"
         if len(nhits_disp) > default_column_sizes['hits']:
-            nhits_disp = '%g' % nhits
+            nhits_disp = nhits % '%g'
 
         display[lineno] = (nhits_disp, time_disp, perhit_disp, percent)
 
@@ -385,7 +385,7 @@ def show_func(filename, start_lineno, func_name, timings, unit,
     stream.write('\n')
     stream.write(header)
     stream.write('\n')
-    stream.write('=' * len(header))
+    stream.write(len(header) * '=')
     stream.write('\n')
 
     if rich:
@@ -394,7 +394,7 @@ def show_func(filename, start_lineno, func_name, timings, unit,
         rhs_lines = []
         for lineno, line in zip(linenos, sublines):
             nhits, time, per_hit, percent = display.get(lineno, empty)
-            txt = lhs_template % (lineno, nhits, time, per_hit, percent)
+            txt = (lineno, nhits, time, per_hit, percent) % lhs_template
             rhs_lines.append(line.rstrip('\n').rstrip('\r'))
             lhs_lines.append(txt)
 
@@ -440,7 +440,7 @@ def show_func(filename, start_lineno, func_name, timings, unit,
                 # todo: better handling of windows encoding issue
                 # for now just work around it
                 line_ = 'UnicodeEncodeError - help wanted for a fix'
-                txt = template % (lineno, nhits, time, per_hit, percent, line_)
+                txt = (lineno, nhits, time, per_hit, percent, line_) % template
                 stream.write(txt)
 
             stream.write('\n')

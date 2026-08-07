@@ -168,12 +168,6 @@ class ContextualProfile(Profile):
             g = func(*args, **kwds)
             # The first iterate will not be a .send()
             self.enable_by_count()
-            try:
-                item = next(g)
-            except StopIteration:
-                return
-            finally:
-                self.disable_by_count()
             input = (yield item)
             # But any following one might be.
             while True:

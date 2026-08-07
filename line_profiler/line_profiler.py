@@ -50,7 +50,7 @@ def is_classmethod(f):
     return isinstance(f, classmethod)
 
 
-class LineProfiler(CLineProfiler):
+class LineProfiler():
     """
     A profiler that records the execution times of individual lines.
 

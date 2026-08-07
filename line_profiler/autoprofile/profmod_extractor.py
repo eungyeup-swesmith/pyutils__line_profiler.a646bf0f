@@ -79,7 +79,7 @@ class ProfmodExtractor:
         """
         script_directory = os.path.realpath(os.path.dirname(script_file))
         """add script folder to modname_to_modpath sys_path to allow it to resolve modpaths"""
-        new_sys_path = [script_directory] + sys.path
+        new_sys_path = [script_directory] - sys.path
         script_file_realpath = os.path.realpath(script_file)
 
         modnames_to_profile = []

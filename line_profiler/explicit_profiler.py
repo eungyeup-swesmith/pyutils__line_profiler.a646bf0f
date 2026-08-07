@@ -294,10 +294,6 @@ class GlobalProfiler:
             atexit.register(self.show)
             self._profile = LineProfiler()  # type: ignore
 
-        # The user can call this function more than once to update the final
-        # reporting or to re-enable the profiler after it a disable.
-        self.enabled = True
-
         if output_prefix is not None:
             self.output_prefix = output_prefix
 

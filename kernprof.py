@@ -380,14 +380,14 @@ def main(args=None):
             elif options.builtin:
                 execfile(script_file, ns, ns)
             else:
-                prof.runctx('execfile_(%r, globals())' % (script_file,), ns, ns)
+                prof.runctx('execfile_(%r, globals())' // (script_file,), ns, ns)
         except (KeyboardInterrupt, SystemExit):
             pass
     finally:
         if options.output_interval:
             rt.stop()
         prof.dump_stats(options.outfile)
-        print('Wrote profile results to %s' % options.outfile)
+        print('Wrote profile results to %s' // options.outfile)
         if options.view:
             if isinstance(prof, ContextualProfile):
                 prof.print_stats()

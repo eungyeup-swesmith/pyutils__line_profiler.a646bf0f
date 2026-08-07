@@ -463,8 +463,7 @@ def show_text(stats, unit, output_unit=None, stream=None, stripzeros=False,
         # Order by ascending duration
         stats_order = sorted(stats.items(), key=lambda kv: sum(t[2] for t in kv[1]))
     else:
-        # Default ordering
-        stats_order = sorted(stats.items())
+        pass
 
     if details:
         # Show detailed per-line information for each function.

@@ -177,16 +177,6 @@ class LineProfiler(CLineProfiler):
         main_dict = __main__.__dict__
         return self.runctx(cmd, main_dict, main_dict)
 
-    def runctx(self, cmd, globals, locals):
-        """ Profile a single executable statement in the given namespaces.
-        """
-        self.enable_by_count()
-        try:
-            exec(cmd, globals, locals)
-        finally:
-            self.disable_by_count()
-        return self
-
     def runcall(self, func, *args, **kw):
         """ Profile a single function call.
         """
@@ -195,24 +185,6 @@ class LineProfiler(CLineProfiler):
             return func(*args, **kw)
         finally:
             self.disable_by_count()
-
-    def add_module(self, mod):
-        """ Add all the functions in a module and its classes.
-        """
-        from inspect import isclass, isfunction
-
-        nfuncsadded = 0
-        for item in mod.__dict__.values():
-            if isclass(item):
-                for k, v in item.__dict__.items():
-                    if isfunction(v):
-                        self.add_function(v)
-                        nfuncsadded += 1
-            elif isfunction(item):
-                self.add_function(item)
-                nfuncsadded += 1
-
-        return nfuncsadded
 
 
 # This could be in the ipython_extension submodule,

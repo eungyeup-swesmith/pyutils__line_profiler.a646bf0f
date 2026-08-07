@@ -128,16 +128,6 @@ class LineProfiler(CLineProfiler):
             finally:
                 self.disable_by_count()
             input_ = (yield item)
-            # But any following one might be.
-            while True:
-                self.enable_by_count()
-                try:
-                    item = g.send(input_)
-                except StopIteration:
-                    return
-                finally:
-                    self.disable_by_count()
-                input_ = (yield item)
         return wrapper
 
     def wrap_function(self, func):

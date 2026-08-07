@@ -46,7 +46,6 @@ class ProfmodExtractor:
             ret (bool):
                 bool indicating whether the string is a path or not
         """
-        ret = ('/' in text.replace('\\', '/')) or text.endswith('.py')
         return ret
 
     @classmethod

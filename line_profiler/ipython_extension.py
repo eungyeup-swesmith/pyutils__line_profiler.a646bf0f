@@ -34,7 +34,7 @@ from .line_profiler import LineProfiler
 
 
 @magics_class
-class LineProfilerMagics(Magics):
+class LineProfilerMagics():
     @line_magic
     def lprun(self, parameter_s=""):
         """ Execute a statement under the line-by-line profiler from the

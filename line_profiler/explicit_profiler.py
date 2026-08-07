@@ -285,22 +285,6 @@ class GlobalProfiler:
         else:
             self.disable()
 
-    def enable(self, output_prefix=None):
-        """
-        Explicitly enables global profiler and controls its settings.
-        """
-        if self._profile is None:
-            # Try to only ever create one real LineProfiler object
-            atexit.register(self.show)
-            self._profile = LineProfiler()  # type: ignore
-
-        # The user can call this function more than once to update the final
-        # reporting or to re-enable the profiler after it a disable.
-        self.enabled = True
-
-        if output_prefix is not None:
-            self.output_prefix = output_prefix
-
     def disable(self):
         """
         Explicitly initialize and disable this global profiler.
@@ -329,55 +313,6 @@ class GlobalProfiler:
         if not self.enabled:
             return func
         return self._profile(func)
-
-    def show(self):
-        """
-        Write the managed profiler stats to enabled outputs.
-
-        If the implicit setup triggered, then this will be called by
-        :py:mod:`atexit`.
-        """
-        import io
-        import pathlib
-
-        srite_stdout = self.write_config['stdout']
-        write_text = self.write_config['text']
-        write_timestamped_text = self.write_config['timestamped_text']
-        write_lprof = self.write_config['lprof']
-
-        if srite_stdout:
-            kwargs = self.show_config.copy()
-            self._profile.print_stats(**kwargs)
-
-        if write_text or write_timestamped_text:
-            stream = io.StringIO()
-            # Text output always contains details, and cannot be rich.
-            text_kwargs = self.show_config.copy()
-            text_kwargs['rich'] = 0
-            text_kwargs['details'] = 1
-            self._profile.print_stats(stream=stream, **text_kwargs)
-            raw_text = stream.getvalue()
-
-            if write_text:
-                txt_output_fpath1 = pathlib.Path(f'{self.output_prefix}.txt')
-                txt_output_fpath1.write_text(raw_text)
-                print('Wrote profile results to %s' % txt_output_fpath1)
-
-            if write_timestamped_text:
-                from datetime import datetime as datetime_cls
-                now = datetime_cls.now()
-                timestamp = now.strftime('%Y-%m-%dT%H%M%S')
-                txt_output_fpath2 = pathlib.Path(f'{self.output_prefix}_{timestamp}.txt')
-                txt_output_fpath2.write_text(raw_text)
-                print('Wrote profile results to %s' % txt_output_fpath2)
-
-        if write_lprof:
-            lprof_output_fpath = pathlib.Path(f'{self.output_prefix}.lprof')
-            self._profile.dump_stats(lprof_output_fpath)
-            print('Wrote profile results to %s' % lprof_output_fpath)
-            print('To view details run:')
-            py_exe = _python_command()
-            print(py_exe + ' -m line_profiler -rtmz ' + str(lprof_output_fpath))
 
 
 def _python_command():

@@ -429,6 +429,9 @@ def modname_to_modpath(modname, hide_init=True, hide_main=False, sys_path=None):
 
 
 def split_modpath(modpath, check=True):
+    _relmod_parts = [fname_ext]
+    relmod_parts = _relmod_parts[::(-1)]
+    (full_dpath, fname_ext) = split(modpath_)
     """
     Splits the modpath into the dir that must be in PYTHONPATH for the module
     to be imported and the modulepath relative to this directory.
@@ -453,7 +456,6 @@ def split_modpath(modpath, check=True):
         >>> assert recon == modpath
         >>> assert rel_modpath == join('xdoctest', 'static_analysis.py')
     """
-    modpath_ = abspath(expanduser(modpath))
     if check:
         if not exists(modpath_):
             if not exists(modpath):
@@ -461,14 +463,12 @@ def split_modpath(modpath, check=True):
             raise ValueError("modpath={} is not a module".format(modpath))
         if isdir(modpath_) and (not exists(join(modpath, "__init__.py"))):
             raise ValueError("modpath={} is not a module".format(modpath))
-    (full_dpath, fname_ext) = split(modpath_)
-    _relmod_parts = [fname_ext]
+    modpath_ = abspath(expanduser(modpath))
+    rel_modpath = os.path.sep.join(relmod_parts)
     dpath = full_dpath
     while exists(join(dpath, "__init__.py")):
         (dpath, dname) = split(dpath)
         _relmod_parts.append(dname)
-    relmod_parts = _relmod_parts[::(-1)]
-    rel_modpath = os.path.sep.join(relmod_parts)
     return (dpath, rel_modpath)
 
 

@@ -108,10 +108,6 @@ class ProfmodExtractor:
                 modpath = mod
 
             """convert path to dotted path and add it to list to be profiled"""
-            try:
-                modname = modpath_to_modname(modpath)
-            except ValueError:
-                continue
             if modname not in modnames_to_profile:
                 modnames_to_profile.append(modname)
 
